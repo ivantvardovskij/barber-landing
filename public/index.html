@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp Cut Barbershop: haircuts and beard trims, book online</title>
+<meta name="description" content="Haircuts and beard trims by Alex, Max and Daniel. Open daily 10:00–20:00. Pick a time online in under a minute.">
+<meta name="theme-color" content="#1d080b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Prata&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#book" data-t="skip">Skip to booking</a>
+
+<header class="top">
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M7 5 26 27M33 5 14 27"/><circle cx="11" cy="31" r="5"/><circle cx="29" cy="31" r="5"/></g></svg>
+    Sharp Cut
+  </a>
+  <nav aria-label="Main">
+    <a href="#prices" data-t="navPrices">Prices</a>
+    <a href="#team" data-t="navTeam">Barbers</a>
+    <a href="#faq" data-t="navFaq">Questions</a>
+    <a href="#visit" data-t="navVisit">Visit</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="uk" aria-pressed="false" lang="uk">УКР</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#16060a"/><stop offset=".55" stop-color="#4a151c"/><stop offset="1" stop-color="#260a0e"/></linearGradient>
+        <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#2c1512"/><stop offset="1" stop-color="#0b0405"/></linearGradient>
+        <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#a9714a"/><stop offset=".35" stop-color="#5b2c24"/><stop offset="1" stop-color="#1d0b0d"/></linearGradient>
+        <linearGradient id="brass" x2="1" y2="1"><stop stop-color="#f2d59c"/><stop offset=".5" stop-color="#a87640"/><stop offset="1" stop-color="#5e3c1f"/></linearGradient>
+        <linearGradient id="leather" x2="1"><stop stop-color="#2a090d"/><stop offset=".3" stop-color="#8a2c33"/><stop offset=".55" stop-color="#5f1a21"/><stop offset="1" stop-color="#1d0609"/></linearGradient>
+        <linearGradient id="steel" x2="1"><stop stop-color="#33282a"/><stop offset=".4" stop-color="#e9d9c8"/><stop offset=".6" stop-color="#8d7d75"/><stop offset="1" stop-color="#241b1c"/></linearGradient>
+        <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#7d4a2b"/><stop offset=".12" stop-color="#3f2116"/><stop offset="1" stop-color="#1c0d0a"/></linearGradient>
+        <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffdf9f" stop-opacity=".42"/><stop offset="1" stop-color="#ffdf9f" stop-opacity="0"/></linearGradient>
+        <radialGradient id="glow"><stop stop-color="#ffd48a" stop-opacity=".85"/><stop offset=".25" stop-color="#f3a85a" stop-opacity=".34"/><stop offset="1" stop-color="#f3a85a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <mask id="floorMask"><rect y="742" width="1600" height="158" fill="url(#fade)"/></mask>
+
+        <g id="furniture">
+          <path d="M-92 530V300a92 92 0 0 1 184 0v230z" fill="url(#glass)" stroke="url(#brass)" stroke-width="7"/>
+          <path d="M-78 530V302a78 78 0 0 1 156 0v228" fill="none" stroke="#f2d59c" stroke-opacity=".3"/>
+          <path d="M-70 440-70 320 10 226 44 236z" fill="#ffe6bd" opacity=".09"/>
+          <rect x="-158" y="534" width="316" height="13" fill="url(#brass)"/>
+          <rect x="-150" y="547" width="300" height="150" fill="url(#wood)"/>
+          <path d="M-50 552v140M50 552v140M-146 606h292" stroke="#130706" stroke-width="3"/>
+          <g fill="#f2d59c"><circle cx="-100" cy="580" r="3.5"/><circle cx="100" cy="580" r="3.5"/><circle cx="-100" cy="644" r="3.5"/><circle cx="100" cy="644" r="3.5"/></g>
+          <g><path d="M-140 534v-34q0-8 6-8v-14h10v14q6 0 6 8v34z" fill="#1a3233"/><path d="M-112 534v-26h18v26z" fill="#c9b08a"/><path d="M-108 508h10v-9h-10z" fill="#2b1512"/><path d="M98 534v-42q0-6 5-6v-12h8v12q5 0 5 6v42z" fill="#7b4a1c"/><path d="M122 534v-22h20v22z" fill="#e6d6bb"/><path d="M127 512q-4-22-1-34M132 512v-38M137 512q4-20 2-30" stroke="#c79a5b" stroke-width="3" fill="none"/></g>
+        </g>
+        <g id="chair">
+          <ellipse cx="0" cy="770" rx="92" ry="13" fill="#000" opacity=".55"/>
+          <ellipse cx="0" cy="760" rx="72" ry="13" fill="url(#steel)"/>
+          <rect x="-12" y="676" width="24" height="84" fill="url(#steel)"/>
+          <path d="M-58 716h116l6 12H-64z" fill="url(#steel)"/>
+          <path d="M-92 590v72h14v-72zM78 590v72h14v-72z" fill="url(#steel)"/>
+          <rect x="-34" y="448" width="68" height="40" rx="13" fill="url(#leather)"/>
+          <rect x="-8" y="486" width="16" height="18" fill="url(#steel)"/>
+          <path d="M-60 512q60-20 120 0l8 136H-68z" fill="url(#leather)"/>
+          <path d="M-30 506-34 646M0 503v144M30 506l4 140" stroke="#1d0609" stroke-width="2.5" opacity=".75"/>
+          <path d="M-58 514q58-19 116 0" stroke="#e8a58a" stroke-width="2" fill="none" opacity=".55"/>
+          <rect x="-82" y="638" width="164" height="40" rx="17" fill="url(#leather)"/>
+          <path d="M-70 641h140" stroke="#e8a58a" stroke-width="2" opacity=".5"/>
+          <rect x="-104" y="574" width="38" height="20" rx="10" fill="url(#leather)"/><rect x="66" y="574" width="38" height="20" rx="10" fill="url(#leather)"/>
+        </g>
+        <g id="unlit"><use href="#furniture"/><use href="#chair"/></g>
+        <g id="light">
+          <circle cx="0" cy="168" r="230" fill="url(#glow)"/>
+          <path d="M-48 160-230 790H230L48 160z" fill="url(#beam)"/>
+          <g><circle cx="-128" cy="356" r="120" fill="url(#glow)"/><circle cx="128" cy="356" r="120" fill="url(#glow)"/></g>
+          <circle cx="-128" cy="356" r="15" fill="#fff0cf"/><circle cx="128" cy="356" r="15" fill="#fff0cf"/>
+          <ellipse cx="0" cy="160" rx="27" ry="11" fill="#fff3d6"/>
+        </g>
+        <g id="lamp">
+          <path d="M0-10v122" stroke="#0b0405" stroke-width="4"/>
+          <path d="M-52 160q4-46 40-52h24q36 6 40 52z" fill="#1a0c0b" stroke="url(#brass)" stroke-width="3"/>
+          <path d="M-128 371v34M128 371v34M-138 405h20M118 405h20" stroke="url(#brass)" stroke-width="6"/>
+        </g>
+      </defs>
+      <rect width="1600" height="900" fill="url(#wall)"/>
+      <g fill="none" stroke="#8a4a3c" stroke-opacity=".28" stroke-width="3"><path d="M40 120h460v540H40zM56 136h428v508H56z"/><path d="M0 60h1600M0 70h1600"/></g>
+      <rect y="742" width="1600" height="158" fill="url(#floor)"/>
+      <rect y="722" width="1600" height="20" fill="#1a0809"/>
+      <g mask="url(#floorMask)"><g transform="matrix(1 0 0 -1 0 1512)" opacity=".7"><use href="#unlit" x="770"/><use href="#unlit" x="1095"/><use href="#unlit" x="1420"/></g></g>
+      <g stroke="#000" stroke-opacity=".35" stroke-width="2"><path d="M0 775h1600M0 820h1600M300 742-40 900M620 742 440 900M940 742l-20 158M1260 742l140 158M1580 742l300 158"/></g>
+      <use href="#unlit" x="770"/><use href="#unlit" x="1095"/><use href="#unlit" x="1420"/>
+      <use href="#lamp" x="770"/><use href="#lamp" x="1095"/><use href="#lamp" x="1420"/>
+      <g class="lights"><use href="#light" x="770"/><use href="#light" x="1095"/><use href="#light" x="1420"/></g>
+    </svg>
+    <div class="hero-text wrap">
+      <h1 data-t="h1">Good hair, right on time.</h1>
+      <p data-t="lead">Three barbers and one unhurried hour that’s all yours. Choose a time and we’ll call to confirm it.</p>
+    </div>
+    <div class="quick wrap">
+      <label><span data-t="fService">Service</span><select id="q-service"></select></label>
+      <label><span data-t="fBarber">Barber</span><select id="q-barber"></select></label>
+      <button type="button" class="btn" id="q-go" data-t="qGo">Choose a time</button>
+    </div>
+  </section>
+
+  <section id="prices" class="prices">
+    <div class="wrap split">
+      <div class="side">
+        <h2 data-t="pricesH">The menu</h2>
+        <p data-t="pricesP">Every visit is a full hour. Select a service to book it.</p>
+        <svg class="tools" viewBox="0 0 260 330" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M78 14c-5 60 18 120 52 172l12-9C112 128 92 70 78 14z"/><path d="M182 14c5 60-18 120-52 172l-12-9c30-49 50-107 64-163z"/><circle cx="130" cy="168" r="5"/><path d="M121 186c-9 20-20 31-32 41M139 186c9 20 20 31 32 41"/><ellipse cx="72" cy="254" rx="25" ry="34" transform="rotate(32 72 254)"/><ellipse cx="72" cy="254" rx="16" ry="24" transform="rotate(32 72 254)"/><ellipse cx="188" cy="254" rx="25" ry="34" transform="rotate(-32 188 254)"/><ellipse cx="188" cy="254" rx="16" ry="24" transform="rotate(-32 188 254)"/><path d="M208 283c12 10 22 12 34 8"/></g><g stroke="currentColor" stroke-width="1" opacity=".6"><path d="M84 40l8 24M88 60l9 26M94 82l10 26M102 106l11 24M176 40l-8 24M172 60l-9 26M166 82l-10 26M158 106l-11 24"/></g></svg>
+      </div>
+      <ul id="menu"></ul>
+    </div>
+  </section>
+
+  <section id="team" class="team">
+    <div class="wrap">
+      <h2 data-t="teamH">Choose whose chair you’ll sit in</h2>
+      <div class="faces">
+        <button type="button" class="face" data-barber="1">
+          <svg viewBox="0 0 200 250" aria-hidden="true"><path class="arch" d="M0 250V100a100 100 0 0 1 200 0v150z"/><g transform="translate(-8 10)"><path class="skin" d="M58 240c6-30 14-44 14-62 0-12-8-20-13-34C46 116 48 70 78 50c26-18 64-10 74 16 5 12 4 22 5 30l-3 6c6 10 14 20 17 27 0 5-7 6-12 6 0 4 5 7 5 11-1 3-5 4-6 5 4 2 4 7 1 10-3 3 1 7 1 13-2 10-14 13-26 11-8-1-12 3-12 11 0 14 8 26 12 44z"/><path class="coat" d="M14 242c6-32 36-36 60-48 14 20 34 24 49 10 26 8 56 10 62 38z"/><path class="line" d="M74 194c10 22 22 34 34 46l15-36"/><path class="hair" d="M71 130C52 108 46 74 66 50c20-28 68-32 95-12 9 10 3 26-9 30-20-3-40 2-48 16-2 14-4 24-12 26-7-5-10 2-8 14l-4 16c-5-2-7-6-9-10z"/><path class="line" d="M74 62c22-20 52-26 80-18M70 76c18-20 44-28 76-24"/></g></svg>
+          <strong data-t="b1">Alex</strong><span data-t="a1">Classic cuts and scissor work</span><u data-t="pick">Book this chair</u>
+        </button>
+        <button type="button" class="face" data-barber="2">
+          <svg viewBox="0 0 200 250" aria-hidden="true"><path class="arch" d="M0 250V100a100 100 0 0 1 200 0v150z"/><g transform="translate(-8 10)"><path class="skin" d="M58 240c6-30 14-44 14-62 0-12-8-20-13-34C46 116 48 70 78 50c26-18 64-10 74 16 5 12 4 22 5 30l-3 6c6 10 14 20 17 27 0 5-7 6-12 6 0 4 5 7 5 11-1 3-5 4-6 5 4 2 4 7 1 10-3 3 1 7 1 13-2 10-14 13-26 11-8-1-12 3-12 11 0 14 8 26 12 44z"/><path class="coat" d="M14 242c6-32 36-36 60-48 14 20 34 24 49 10 26 8 56 10 62 38z"/><path class="line" d="M74 194c10 22 22 34 34 46l15-36"/><path class="hair" d="M66 134C48 104 52 66 80 50c26-16 62-8 72 16-20-4-40 2-46 18-2 14-6 22-12 24-8-2-10 6-8 18l-5 14z"/><path class="hair" d="M86 128c8 22 22 27 38 22 12-4 24-10 36-13 7 4 5 11-4 14 8 5 10 17 8 34-6 23-32 27-50 10-16-15-26-41-28-67z"/><path class="line" d="M106 168c8 14 22 22 40 22M102 154c10 14 28 20 52 18"/></g></svg>
+          <strong data-t="b2">Max</strong><span data-t="a2">Beards and short fades</span><u data-t="pick">Book this chair</u>
+        </button>
+        <button type="button" class="face" data-barber="3">
+          <svg viewBox="0 0 200 250" aria-hidden="true"><path class="arch" d="M0 250V100a100 100 0 0 1 200 0v150z"/><g transform="translate(-8 10)"><path class="skin" d="M58 240c6-30 14-44 14-62 0-12-8-20-13-34C46 116 48 70 78 50c26-18 64-10 74 16 5 12 4 22 5 30l-3 6c6 10 14 20 17 27 0 5-7 6-12 6 0 4 5 7 5 11-1 3-5 4-6 5 4 2 4 7 1 10-3 3 1 7 1 13-2 10-14 13-26 11-8-1-12 3-12 11 0 14 8 26 12 44z"/><path class="coat" d="M14 242c6-32 36-36 60-48 14 20 34 24 49 10 26 8 56 10 62 38z"/><path class="line" d="M74 194c10 22 22 34 34 46l15-36"/><g class="hair"><circle cx="66" cy="112" r="15"/><circle cx="60" cy="90" r="17"/><circle cx="66" cy="66" r="19"/><circle cx="86" cy="48" r="20"/><circle cx="111" cy="40" r="20"/><circle cx="135" cy="46" r="17"/><circle cx="148" cy="58" r="11"/><circle cx="88" cy="74" r="20"/><circle cx="78" cy="98" r="16"/><path d="M162 135c-10-2-22 2-28 12 10 2 22 0 30-4z"/></g><g class="glasses"><circle cx="143" cy="106" r="12"/><path d="M131 104 96 108M155 103l4 0"/></g></g></svg>
+          <strong data-t="b3">Daniel</strong><span data-t="a3">Longer hair and curls</span><u data-t="pick">Book this chair</u>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="book">
+    <div class="wrap book-grid">
+      <form id="form" novalidate>
+        <h2 data-t="bookH">Reserve your hour</h2>
+        <div class="row">
+          <label><span data-t="fService">Service</span><select name="service" id="service"></select></label>
+          <label><span data-t="fBarber">Barber</span><select name="barber" id="barber"></select></label>
+        </div>
+        <fieldset><legend data-t="fDay">Day</legend><div class="chips" id="days"></div></fieldset>
+        <fieldset><legend data-t="fTime">Time</legend><div class="chips" id="times"></div></fieldset>
+        <div class="row">
+          <label><span data-t="fName">Your name</span><input name="name" id="name" autocomplete="name" maxlength="60" aria-describedby="e-name"><em id="e-name" class="err"></em></label>
+          <label><span data-t="fPhone">Phone</span><input name="phone" id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-describedby="e-phone"><em id="e-phone" class="err"></em></label>
+        </div>
+        <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn wine" id="send" data-t="send">Request this time</button>
+        <p id="status" class="status" role="status"></p>
+      </form>
+
+      <aside class="tg">
+        <h3 data-t="tgH">What the owner gets in Telegram</h3>
+        <p class="bubble" id="bubble"></p>
+        <p data-t="tgP">Fill in the form and watch the message change. It arrives the moment a client sends a request.</p>
+        <p><a href="https://t.me/sharpcut_demo_bot" data-t="ctaBot">Or book through our Telegram bot</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap split">
+      <h2 data-t="faqH">Before you come</h2>
+      <div>
+        <details open><summary data-t="q1">Is my time booked as soon as I send the form?</summary><p data-t="r1">Not yet. We call you first, and the time is yours once we’ve agreed on it.</p></details>
+        <details><summary data-t="q2">I don’t know which haircut I want</summary><p data-t="r2">Come as you are. Your barber will look at your hair, ask how much time you spend on it and suggest what fits.</p></details>
+        <details><summary data-t="q3">Can I choose a barber?</summary><p data-t="r3">Yes. Pick one in the form, or leave “Any barber” to have more free times to choose from.</p></details>
+        <details><summary data-t="q4">Do you cut children’s hair?</summary><p data-t="r4">Yes, it’s a separate service for $20, with a full hour so nobody has to rush.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap split">
+      <h2 data-t="visitH">The door’s open every day, 10:00–20:00</h2>
+      <div>
+        <p class="addr" data-t="vAddrV">12 Example Street, city centre</p>
+        <p><a href="https://t.me/sharpcut_demo_bot">@sharpcut_demo_bot</a></p>
+        <a class="btn" href="#book" data-t="cta">Book a visit</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><p class="wrap" data-t="foot">Demo project. Sharp Cut is not a real barbershop.</p></footer>
+<a class="btn sticky hide" href="#book" data-t="cta">Book a visit</a>
+<script src="app.js"></script>
+</body>
+</html>
