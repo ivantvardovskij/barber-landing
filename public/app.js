@@ -257,6 +257,6 @@ const watcher = new IntersectionObserver((entries) => {
   for (const e of entries) e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
   document.querySelector(".sticky").classList.toggle("hide", onScreen.size > 0);
 });
-watcher.observe($("q-go"));
+watcher.observe(document.querySelector(".quick"));
 watcher.observe(document.querySelector(".visit .btn"));
 watcher.observe($("book"));
