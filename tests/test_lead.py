@@ -13,15 +13,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from api import lead  # noqa: E402
 
-sent = []
+sent, auth = [], []
+EMAIL = {"RESEND_API_KEY": "key", "LEAD_EMAIL": "owner@example.com"}
 
 
 class FakeTelegram(BaseHTTPRequestHandler):
-    fail = False
+    fail = ()  # paths that answer with an error
 
     def do_POST(self):
         sent.append((self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"])))))
-        self.send_response(500 if FakeTelegram.fail else 200)
+        auth.append(self.headers.get("Authorization"))
+        self.send_response(500 if self.path in FakeTelegram.fail else 200)
         self.end_headers()
         self.wfile.write(b'{"ok": true}')
 
@@ -40,12 +42,15 @@ class LeadTest(unittest.TestCase):
     def setUpClass(cls):
         lead.handler.log_message = lambda *args: None
         cls.url = start(lead.handler)
-        os.environ["TELEGRAM_API"] = start(FakeTelegram)
+        os.environ["TELEGRAM_API"] = os.environ["RESEND_API"] = start(FakeTelegram)
 
     def setUp(self):
         sent.clear()
         lead._recent.clear()
-        FakeTelegram.fail = False
+        auth.clear()
+        FakeTelegram.fail = ()
+        for name in (*EMAIL, "MAIL_FROM"):
+            os.environ.pop(name, None)
         os.environ.update(BOT_TOKEN="test", CHAT_ID="42")
 
     def post(self, **changes):
@@ -84,8 +89,35 @@ class LeadTest(unittest.TestCase):
         self.assertEqual(self.post(), (200, {"ok": True, "demo": True}))
 
     def test_telegram_failure_is_reported(self):
-        FakeTelegram.fail = True
+        FakeTelegram.fail = ("/bottest/sendMessage",)
         self.assertEqual(self.post()[0], 502)
+
+    def test_email_only(self):
+        del os.environ["BOT_TOKEN"]
+        os.environ.update(EMAIL)
+        self.assertEqual(self.post(name="<b>A & B</b>"), (200, {"ok": True}))
+        [(path, body)] = sent
+        self.assertEqual((path, body["to"], auth), ("/emails", ["owner@example.com"], ["Bearer key"]))
+        self.assertIn("New booking request: Haircut + beard, $35", body["subject"])
+        self.assertIn("&lt;b&gt;A &amp; B&lt;/b&gt;", body["html"])
+        self.assertIn("<b>A & B</b>, +380 67 123 45 67", body["text"])
+
+    def test_email_and_telegram(self):
+        os.environ.update(EMAIL)
+        self.post()
+        self.assertEqual([path for path, _ in sent], ["/emails", "/bottest/sendMessage"])
+
+    def test_one_failed_channel_is_not_an_error_for_the_client(self):
+        os.environ.update(EMAIL)
+        FakeTelegram.fail = ("/emails",)
+        self.assertEqual(self.post()[0], 200)
+        FakeTelegram.fail = ("/emails", "/bottest/sendMessage")
+        self.assertEqual(self.post()[0], 502)
+
+    def test_key_without_address_is_demo_mode(self):
+        del os.environ["BOT_TOKEN"]
+        os.environ["RESEND_API_KEY"] = "key"
+        self.assertEqual(self.post(), (200, {"ok": True, "demo": True}))
 
     def test_rate_limit(self):
         self.assertEqual([self.post()[0] for _ in range(6)], [200] * 5 + [429])

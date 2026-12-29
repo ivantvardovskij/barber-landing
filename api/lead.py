@@ -1,10 +1,13 @@
-"""POST /api/lead: checks a booking request and sends it to the owner's Telegram.
+"""POST /api/lead: checks a booking request and sends it to the owner by email, Telegram or both.
 
 Runs as a Vercel Python function and, through dev.py, on a local computer.
 Environment variables:
-  BOT_TOKEN  token from @BotFather
-  CHAT_ID    Telegram chat that receives the requests
-Without them the form works in demo mode: data is checked but not sent or stored.
+  RESEND_API_KEY  key from resend.com
+  LEAD_EMAIL      address that receives the requests
+  MAIL_FROM       sender, optional: needs your own domain in Resend
+  BOT_TOKEN       token from @BotFather
+  CHAT_ID         Telegram chat that receives the requests
+Without a full pair (key and address, or token and chat) the form works in demo mode: data is checked but not sent or stored.
 """
 import json
 import os
@@ -12,7 +15,7 @@ import re
 import time
 import urllib.request
 from datetime import date, timedelta
-from html import escape
+from html import escape, unescape
 from http.server import BaseHTTPRequestHandler
 
 SERVICES = {
@@ -34,7 +37,7 @@ _recent: dict[str, list[float]] = {}
 
 
 def build_message(data: dict) -> str:
-    """Return the Telegram text. Raises ValueError if a field is not valid."""
+    """Return the message text. Raises ValueError if a field is not valid."""
 
     def get(key: str) -> str:
         return str(data.get(key, "")).strip()
@@ -69,6 +72,26 @@ def send_to_telegram(text: str, token: str, chat_id: str) -> None:
     with urllib.request.urlopen(request, timeout=8) as response:
         if not json.load(response).get("ok"):
             raise RuntimeError("Telegram rejected the message")
+
+
+def send_email(text: str, key: str, to: str) -> None:
+    """Send the request through resend.com. `text` is the Telegram text: escaped, with <b> tags."""
+    plain = unescape(re.sub(r"</?b>", "", text))
+    lines = [line for line in plain.split("\n") if line]
+    body = json.dumps({
+        "from": os.getenv("MAIL_FROM") or "Website <onboarding@resend.dev>",
+        "to": [to],
+        "subject": f"{lines[0]}: {lines[1]}",
+        "text": plain,
+        "html": '<div style="font:16px/1.6 sans-serif">' + text.replace("\n", "<br>") + "</div>",
+    }).encode()
+    request = urllib.request.Request(
+        os.getenv("RESEND_API", "https://api.resend.com") + "/emails",
+        body,
+        {"Content-Type": "application/json", "Authorization": f"Bearer {key}", "User-Agent": "landing-form/1.0"},
+    )
+    with urllib.request.urlopen(request, timeout=8) as response:
+        response.read()
 
 
 def too_many(ip: str) -> bool:
@@ -109,12 +132,21 @@ class handler(BaseHTTPRequestHandler):
         if too_many(self.headers.get("x-real-ip") or self.client_address[0]):
             return self.reply(429, {"ok": False, "error": "limit"})
 
-        token, chat_id = os.getenv("BOT_TOKEN"), os.getenv("CHAT_ID")
-        if not token or not chat_id:
+        channels = [
+            ("Email", send_email, os.getenv("RESEND_API_KEY"), os.getenv("LEAD_EMAIL")),
+            ("Telegram", send_to_telegram, os.getenv("BOT_TOKEN"), os.getenv("CHAT_ID")),
+        ]
+        channels = [channel for channel in channels if channel[2] and channel[3]]
+        if not channels:
             return self.reply(200, {"ok": True, "demo": True})
-        try:
-            send_to_telegram(text, token, chat_id)
-        except Exception as error:  # the URL contains the token, so log only the type
-            print("Telegram error:", type(error).__name__)
-            return self.reply(502, {"ok": False, "error": "telegram"})
+        delivered = False
+        for label, send, secret, target in channels:
+            try:
+                send(text, secret, target)
+                delivered = True
+            except Exception as error:  # the error text can contain a secret, so log only the type
+                print(f"{label} error:", type(error).__name__, getattr(error, "code", ""))
+        # One delivered copy is enough: the client should not have to send it again.
+        if not delivered:
+            return self.reply(502, {"ok": False, "error": "delivery"})
         self.reply(200, {"ok": True})
